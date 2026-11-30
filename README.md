@@ -8,7 +8,7 @@ Salesforce platform and GTM systems leader (SOX, CPQ, DevOps), building on Sales
 - **[DwelLogs](https://dwellogs.com)**: a free app for keeping a pulse on your home: jobs, check-ups, readings, and what it all costs.
 - **[DeployLogs](https://deploylogs.com)**: a deploy runlist and go/no-go tracker in Google Sheets, for deploys that cross teams.
 - **[Rubber Duck Games](https://rubberduckgames.com)**: games for kids, by kids. Quick, free and played right in the browser.
-- **[PayZoneMap](https://payzonemap.com)**: which pay zone am I in? Published US pay zones from each company's own pages, side by side and mapped by county.
+- **[PayZoneMap](https://payzonemap.com)**: which pay zone am I in? Pay zones and posted pay ranges from 650+ companies, straight from each one's own careers page or postings. Search by place, company, role or pay.
 
 **Writing:** [salesforcegirl.hashnode.dev](https://salesforcegirl.hashnode.dev/)
 
