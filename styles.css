@@ -102,6 +102,10 @@ h2 { font-size: 1.7rem; letter-spacing: -.02em; margin: 8px 0 12px; }
 .principle .num { font-size: 0.75rem; color: var(--accent); margin-bottom: 10px; }
 .principle h3 { font-size: 1.1rem; line-height: 1.35; margin-bottom: 8px; letter-spacing: -.01em; }
 .principle p { color: var(--muted); font-size: .94rem; }
+.proof-title { font-size: 1.1rem; margin-top: 32px; }
+.proof { margin: 12px 0 0; padding-left: 1.2rem; max-width: 70ch; color: var(--muted); }
+.proof li { margin-bottom: 8px; }
+.proof a { white-space: nowrap; }
 
 /* what I do */
 .pillars { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 28px; }
