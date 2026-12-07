@@ -1,6 +1,6 @@
 ### Hi, I'm Randi 👋
 
-Salesforce platform and GTM systems leader (SOX, CPQ, DevOps), building on Salesforce since 2007. I take the friction out of how teams work, and I build my own tools on the side. *See a need, fill a need.*
+Salesforce architect and change leader, building on Salesforce since 2007. I find out what's really happening in an org (the process, the tools and the people) and lay the groundwork for where it needs to go. I build my own tools on the side. *See a need, fill a need.*
 
 **What I'm building**
 
