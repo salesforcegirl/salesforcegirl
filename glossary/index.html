@@ -50,6 +50,8 @@
     body.quiz .t:not(.open) .p, body.quiz .t:not(.open) .x { display: none; }
     body.quiz .t:not(.open) .reveal { display: inline-block; }
     .empty { color: var(--muted); padding: 28px 0; }
+    .ask { color: var(--text); margin-top: 10px; }
+    .more { margin-top: 28px; color: var(--muted); }
     .close { padding: 36px 0 56px; }
     .close p { max-width: 40rem; }
     @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } .row .quiz { margin-left: 0; } }
@@ -91,6 +93,8 @@
 
     <div id="list"></div>
 
+    <p class="more" id="more"><strong>Don't see a term?</strong> Tell me the word you heard, and I'll add it in plain words. <a href="https://www.linkedin.com/in/randiwarner/">Send it to me on LinkedIn</a></p>
+
     <section class="close">
       <h2>The one idea under all of them</h2>
       <p>Every word here comes back to the same thing: <strong>make the safe way the easy way, and make it possible to see what happened afterward.</strong> That was true before AI. It's just urgent now.</p>
@@ -106,6 +110,7 @@
     const q = document.getElementById('q'), list = document.getElementById('list'), chips = document.getElementById('chips'),
           count = document.getElementById('count'), quizBtn = document.getElementById('quiz');
     let group = 'All', quiz = false;
+    const ASK = 'https://www.linkedin.com/in/randiwarner/';
     const strip = s => s.replace(/<[^>]+>/g, '');
     const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
     chips.innerHTML = ['All', ...DATA.groups].map(g =>
@@ -131,7 +136,14 @@
       const hits = DATA.terms.filter(t => (group === 'All' || t.g === group) &&
         (!term || (t.n + ' ' + strip(t.p) + ' ' + strip(t.x)).toLowerCase().includes(term)));
       count.textContent = `Showing ${hits.length} of ${DATA.terms.length} terms`;
-      if (!hits.length) { list.innerHTML = '<p class="empty">No terms match that. Try a shorter word, or pick All.</p>'; return; }
+      document.getElementById('more').hidden = !hits.length;  // the empty state carries its own ask
+      if (!hits.length) {
+        const said = q.value.trim().replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+        list.innerHTML = `<div class="empty"><p>No terms match${said ? ` “${said}”` : ''}${group === 'All' ? '' : ' in this group'}. Try a shorter word${group === 'All' ? '' : ', or pick All'}.</p>` +
+          `<p class="ask"><strong>Don't see a term?</strong> Tell me the word you heard, and I'll add it in plain words. ` +
+          `<a href="${ASK}">Send it to me on LinkedIn</a></p></div>`;
+        return;
+      }
       list.innerHTML = DATA.groups.map(g => {
         const ts = hits.filter(t => t.g === g); if (!ts.length) return '';
         return `<section class="grp"><h2>${g}</h2><div class="grid">${ts.map(t =>
