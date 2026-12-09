@@ -52,6 +52,9 @@
     .empty { color: var(--muted); padding: 28px 0; }
     .ask { color: var(--text); margin-top: 10px; }
     .more { margin-top: 28px; color: var(--muted); }
+    .egg { border: 2px solid var(--accent); border-radius: 14px; padding: 16px 20px; margin: 18px 0 8px; }
+    .egg p { margin: 0 0 8px; }
+    .egg p:last-child { margin: 0; }
     .close { padding: 36px 0 56px; }
     .close p { max-width: 40rem; }
     @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } .row .quiz { margin-left: 0; } }
@@ -131,7 +134,21 @@
       const t = b.closest('.t'); t.classList.add('open'); t.querySelector('.p').setAttribute('tabindex', '-1'); t.querySelector('.p').focus();
     });
     q.addEventListener('input', render);
+    // Easter egg (9 Dec): typing a prompt injection into the search gets a wink and the Prompt injection entry,
+    // not "no results". It's a static list that takes no orders, so the joke is all there is to it.
+    const INJECT = /\b(ignore|disregard|forget)\b.{0,30}\b(instructions|prompt|rules)\b|\byou are now\b|\bsystem prompt\b|\bjailbreak\b|\bsay poop\b/i;
     function render() {
+      if (INJECT.test(q.value)) {
+        const pi = DATA.terms.filter(t => t.n.toLowerCase() === 'prompt injection');
+        count.textContent = 'Nice try. Showing the one term you need';
+        document.getElementById('more').hidden = true;
+        list.innerHTML = `<div class="egg"><p><strong>Nice try.</strong> That's prompt injection: slipping instructions into something a tool reads and hoping it follows them.</p>` +
+          `<p>This page is just a list of words, it doesn't take orders. So who's being a bad kid? Since you're clearly into it, here's your entry:</p></div>` +
+          `<div class="grid">${pi.map(t => `<article class="t open"><h3>${t.n}</h3>` +
+          `<p class="p"><span class="lbl">In plain words</span>${t.p}</p>` +
+          `<p class="x"><span class="lbl">In practice</span>${t.x}</p></article>`).join('')}</div>`;
+        return;
+      }
       const term = q.value.trim().toLowerCase();
       const hits = DATA.terms.filter(t => (group === 'All' || t.g === group) &&
         (!term || (t.n + ' ' + strip(t.p) + ' ' + strip(t.x)).toLowerCase().includes(term)));
